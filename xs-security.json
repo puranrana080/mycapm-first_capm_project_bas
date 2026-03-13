@@ -1,0 +1,45 @@
+{
+  "xsappname": "mycapm",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [
+    {
+      "name": "uaa.user",
+      "description": "UAA"
+    },{
+      "name":"$XSAPPNAME.Admin",
+      "description":"Administration"
+    },{
+      "name":"$XSAPPNAME.Viewer",
+      "description":"Viewer Role"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Token_Exchange",
+      "description": "UAA",
+      "scope-references": [
+        "uaa.user"
+      ]
+    },{
+      "name":"Admin",
+      "description":"Security  Admin role profile of called application",
+      "scope-references":["$XSAPPNAME.Admin"]
+    },{
+      "name":"Viewer",
+      "attribute-references":[{"name":"Gender"}],
+      "description":"Viewer Role",
+      "scope-references":["$XSAPPNAME.Viewer"]
+    }
+  ],
+  "role-collections":[{
+    "name":"app_administrator",
+    "description":"Administration access",
+    "role-template-references":["$XSAPPNAME.Admin"]
+    },{
+      "name":"app_viewer",
+      "description":"Viewer access",
+      "role-template-references":["$XSAPPNAME.Viewer"]
+    }],
+  "attributes": [{"name":"Gender","description":"Gender","valueType":"string"}]
+}

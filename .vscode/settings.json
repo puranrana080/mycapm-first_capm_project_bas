@@ -1,0 +1,23 @@
+{
+  // uncomment entries once all libraries have been installed via 'npm install'
+  "eslint.validate": [
+    // "javascript",
+    // "typescript",
+    // "csv",
+    // "csv (semicolon)",
+    // "tab",
+    // "tsv"
+  ],
+  "sqltools.connections": [
+    {
+      "previewLimit": 50,
+      "driver": "SQLite",
+      "name": "india.db",
+      "database": "${workspaceFolder:mycapm}/india.db"
+    }
+  ],
+  "SAP HANA SQLScript LSP.URL": "https://cf-us10-001.cf.hana-tooling.ingress.orchestration.prod-us10.hanacloud.ondemand.com/hrtt-service",
+  "SAP HANA SQLScript LSP.XsAdvancedHrttServiceUrl": "",
+  "SAP HANA Database Explorer.ShowXsAdvancedConnections": true,
+  "SAP HANA Database Artifacts.lastSelectedTargetPath": "/home/user/projects/mycapm/db/src/Functions"
+}

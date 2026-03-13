@@ -1,0 +1,81 @@
+{
+  "name": "mycapm",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@cap-js-community/odata-v2-adapter": "^1.15.9",
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/cds-odata-v2-adapter-proxy": "^1.9.21",
+    "@sap/xsenv": "^6.1.0",
+    "axios": "^1.13.5",
+    "express": "^4",
+    "passport": "^0.7.0",
+    "require": "^2.4.20"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5",
+    "sqlite": "^5.1.1"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-mycapm_fiori": "cds watch --open mycapmfiori/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy mycapm --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "type": "module",
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "hana"
+      },
+      "uaa": {
+        "kind": "xsuaa"
+      },
+      "auth": {
+        "[production]": {
+          "strategy": "JWT"
+        },
+        "[development]": {
+          "strategy": "mock",
+          "users": {
+            "puran": {
+              "password": "Puran",
+              "roles": [
+                "Admin"
+              ],
+              "userAttributes": {
+                "Gender": [
+                  "$UNRESTRICTED"
+                ]
+              }
+            },
+            "faizan": {
+              "password": "faizan",
+              "roles": [
+                "Viewer"
+              ],
+              "userAttributes": {
+                "Gender": [
+                  "M"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/mycapm_fiori"
+  ]
+}
